@@ -1,4 +1,4 @@
-const BASE_URL = import.meta.env.VITE_API_URL || '/api';
+const BASE_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/+$/, '');
 
 export function getToken() {
   return localStorage.getItem('token');
@@ -24,7 +24,7 @@ export async function api(path, options = {}) {
     if (res.status === 401 && token) {
       window.dispatchEvent(new CustomEvent('auth:expired', { detail: data.message }));
     }
-    const error = new Error(data.message || 'Request failed');
+    const error = new Error(data.message || `API request failed (${res.status})`);
     error.status = res.status;
     throw error;
   }

@@ -67,6 +67,24 @@ client/
 
    Open <http://localhost:5173>. Vite proxies `/api` to <http://localhost:5000>.
 
+## Deploying frontend and backend separately
+
+- Deploy `server/` as a Node.js service using `npm start`. Set `MONGO_URI` to a
+  persistent MongoDB connection string, `JWT_SECRET` to a long random secret,
+  and `CLIENT_URL` to the exact deployed frontend origin (for example,
+  `https://your-app.example.com`, without a trailing slash). The hosting
+  provider usually supplies `PORT`.
+- Deploy `client/` as a static Vite site using `npm run build`. Set
+  `VITE_API_URL` to the backend API base URL, including `/api` (for example,
+  `https://your-api.example.com/api`), then rebuild/redeploy the frontend.
+- Check that `https://your-api.example.com/api/health` responds with
+  `{"status":"ok"}`. Configure `CLIENT_URL` on the backend to match the
+  frontend's deployed origin exactly.
+
+Vite embeds `VITE_API_URL` at build time, so changing it on the hosting
+dashboard requires a new frontend deployment. Do not put database credentials
+or `JWT_SECRET` in frontend environment variables.
+
 ## API
 
 | Method | Route             | Access     | Body                        |
