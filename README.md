@@ -77,6 +77,8 @@ client/
 - Deploy `client/` as a static Vite site using `npm run build`. Set
   `VITE_API_URL` to the backend API base URL, including `/api` (for example,
   `https://your-api.example.com/api`), then rebuild/redeploy the frontend.
+- For Vercel, set the project root directory to `client/`; `client/vercel.json`
+  rewrites app routes such as `/login` to the SPA entry point.
 - Check that `https://your-api.example.com/api/health` responds with
   `{"status":"ok"}`. Configure `CLIENT_URL` on the backend to match the
   frontend's deployed origin exactly.
